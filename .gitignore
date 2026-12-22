@@ -1,4 +1,4 @@
-.venv
+.venv*
 
 # ---- generated files ----
 __pycache__/

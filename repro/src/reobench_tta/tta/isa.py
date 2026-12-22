@@ -21,3 +21,5 @@ class ISA(torch.nn.Module):
         mu = x.mean(dims, keepdim=True)
         sd = x.std(dims, keepdim=True).clamp_min(1e-6)
         return self.model((x - mu) / sd * self.std + self.mean)
+        # test 배치 RGB 평균 표준편차 연산 x = ((x - mu) / sd * self.std) x를 분포 (0,1)을 따르게끔 standardization
+        # -> 이후 x =x*self.std + self.mean) -> 입력 이미지 픽셀 x의 RGB 각 채널이 분포 (mean_src_img, std_src_img)를 따르도록 rollbaxk
