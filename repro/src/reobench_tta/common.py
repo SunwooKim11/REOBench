@@ -20,16 +20,16 @@ sys.path.insert(0, str(REOBENCH / "Classification"))  # released models_vit.py /
 import models_vit  # noqa: E402  (SatMAE ViT)
 import scale_models_vit  # noqa: E402  (Scale-MAE ViT)
 
-DATA_ROOT = "/data/rs/reobench/AID"
+DATA_ROOT = "/data2/TTA_dataset/REOBench/AID"
 TRAIN_DIR = f"{DATA_ROOT}/AID_clean_renamed/train"
 TEST_DIR = f"{DATA_ROOT}/AID_clean_renamed/test"
 CORRUPT_DIR = f"{DATA_ROOT}/corrupted_renamed"
 
 CKPT = {
-    "satmae": "/data/rs/pretrained_weights/satmae_fmow_non_temporal_rgb.pth",  # fmow_pretrain.pth, 800ep
-    "scalemae": "/data/rs/pretrained_weights/scalemae-vitlarge-800.pth",
+    "satmae": "/data2/ksw/REOBench/pretrained_weights/satmae_fmow_non_temporal_rgb.pth",  # fmow_pretrain.pth, 800ep
+    "scalemae": "/data2/ksw/REOBench/pretrained_weights/scalemae-vitlarge-800.pth",
     # Checkpoint actually named in REOBench SatMAE_finetune.py: SatMAE fMoW-Sentinel group-channel ViT-L
-    "satmae_sentinel": "/data/rs/pretrained_weights/pretrain-vit-large-e199.pth",
+    "satmae_sentinel": "/data2/ksw/REOBench/pretrained_weights/pretrain-vit-large-e199.pth",
 }
 
 NUM_CLASSES = 30

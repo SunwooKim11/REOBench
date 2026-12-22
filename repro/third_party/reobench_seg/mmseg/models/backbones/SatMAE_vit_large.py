@@ -219,7 +219,7 @@ class SatMAEVisionTransformer(timm.models.vision_transformer.VisionTransformer):
         print("*"*100)
         # [REOBench repro] was a hard-coded /opt/data/... path; default = the checkpoint the released code names
         import os
-        pretrained = self.ckpt_cfg or os.environ.get('SATMAE_CKPT', '/data/rs/pretrained_weights/pretrain-vit-large-e199.pth')
+        pretrained = self.ckpt_cfg or os.environ.get('SATMAE_CKPT', '/data2/ksw/REOBench/pretrained_weights/pretrain-vit-large-e199.pth')
         # pretrained=pretrained
         checkpoint = torch.load(pretrained, map_location='cpu')
         checkpoint_model = checkpoint['model']

@@ -3,7 +3,7 @@
 # Same architecture and pretraining method inside each pair; only the pretraining data differs.
 #
 #   pair            fMoW side (already have / get here)                ImageNet side (get here)
-#   MIM ViT-L/16    SatMAE, ScaleMAE (have, /data/rs/pretrained_weights) MAE ViT-L/16 (facebookresearch/mae)
+#   MIM ViT-L/16    SatMAE, ScaleMAE (have, /data2/ksw/REOBench/pretrained_weights) MAE ViT-L/16 (facebookresearch/mae)
 #   MoCo-v2 R50     GASSL MoCo-v2+Geo+TP (torchgeo HF mirror, cc-by-4.0)  MoCo-v2 200ep (facebookresearch/moco)
 #                   plain MoCo-v2 fMoW = Zenodo only (see below)
 #   DINO ViT-S/B    SatDINO ViT-S/16, S/8, B/16 (HF strakajk, Apache-2.0) DINO ViT-S/16, S/8, B/16 (facebookresearch/dino)
@@ -14,9 +14,9 @@
 #   https://zenodo.org/record/7379715/files/moco.pth.tar?download=1  ->  $OUT/gassl/moco_fmow_200ep.pth.tar
 # The GASSL repo has no license file.
 #
-#   ~/.local/tmux-env/bin/tmux new -s bb 'bash ~/REOBench/repro/scripts/tools/download_backbones.sh 2>&1 | tee /data/rs/pretrained_weights/_download_backbones.log'
+#   ~/.local/tmux-env/bin/tmux new -s bb 'bash ~/REOBench/repro/scripts/tools/download_backbones.sh 2>&1 | tee /data2/ksw/REOBench/pretrained_weights/_download_backbones.log'
 set -e
-OUT=/data/rs/pretrained_weights
+OUT=/data2/ksw/REOBench/pretrained_weights
 get() {  # url, destination (skips files that already exist)
   if [ -s "$2" ]; then echo "exists $2"; return; fi
   mkdir -p "$(dirname "$2")"

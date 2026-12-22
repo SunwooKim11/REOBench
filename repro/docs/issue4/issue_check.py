@@ -12,7 +12,7 @@ import torch
 
 sys.path.insert(0, os.path.expanduser("~/REOBench/Classification"))  # released models_vit / util
 
-W = "/data/rs/pretrained_weights"
+W = "/data2/ksw/REOBench/pretrained_weights"
 
 print("=== claim 1: pretrain-vit-large-e199.pth is the multispectral (Sentinel) SatMAE ===")
 ck = torch.load(f"{W}/pretrain-vit-large-e199.pth", map_location="cpu", weights_only=False)

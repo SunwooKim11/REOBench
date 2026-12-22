@@ -38,8 +38,8 @@ os.chdir(paths.REOBENCH_SEG)
 sys.path.insert(0, str(paths.REOBENCH_SEG))
 from mmseg.models import build_segmentor  # noqa: E402
 
-T = "/data/rs/reobench/Potsdam_extracted/test"
-TRAIN = "/data/rs/reobench/Potsdam_extracted/images/train"
+T = "/data2/TTA_dataset/REOBench/Potsdam_extracted/test"
+TRAIN = "/data2/TTA_dataset/REOBench/Potsdam_extracted/images/train"
 CORR = ["brightness_contrast", "clouds", "compression_artifacts", "gaussian_blur", "gaussian_noise", "haze",
         "motion_blur", "salt_and_pepper_noise"]
 C, IGNORE = 5, 5

@@ -40,8 +40,8 @@ import main as ee  # noqa: E402  (official main.py)
 from rdumb import RDumb  # noqa: E402
 
 OUT = paths.EXP / "2026-11-19_weighted_flips_repro"
-INC, INVAL = "/data/tta/ImageNet_Family/ImageNet_C", "/data/tta/ImageNet_Family/ImageNet_v1"
-W = "/data/rs/pretrained_weights/imagenet/resnet50-0676ba61.pth"
+INC, INVAL = "/data2/TTA_dataset/imagenet-c", "/data2/TTA_dataset/ImageNet_v1"
+W = "/data2/ksw/REOBench/pretrained_weights/imagenet/resnet50-0676ba61.pth"
 MAIN = ["gaussian_noise", "shot_noise", "impulse_noise", "defocus_blur", "glass_blur", "motion_blur", "zoom_blur", "snow", "frost",
         "fog", "brightness", "contrast", "elastic_transform", "pixelate", "jpeg_compression"]
 HOLD = ["speckle_noise", "gaussian_blur", "spatter", "saturate"]

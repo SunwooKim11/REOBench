@@ -217,7 +217,7 @@ LayerNorm을 지나도 "채널 c의 값이 배치 안에서 어떤 분포인가"
 **(3) 1단계는 우리가 정한 head 학습 방식이다** (ViT에도 TTA 방법에도 없음).
 a. clean train 이미지를 동결한 백본에 통과시켜 h를 얻는다. b. 채널별 μ_src, σ_src를 낸다. c. z = (h − μ_src) / σ_src.
 d. (z, 라벨)로 로지스틱 회귀(= Linear + softmax + cross-entropy인 선형 분류기)를 L-BFGS로 학습해 W, b를 얻는다. e. W, b, μ_src, σ_src를 함께 저장한다
-(`/data/rs/feats/<model>/head_aid.pt`, `head_r45.pt`).
+(`/data2/ksw/REOBench/feats/<model>/head_aid.pt`, `head_r45.pt`).
 - 이유: 백본마다 feature 크기가 달라서, 표준화해야 같은 λ(L2 규제) 격자와 같은 절차를 17개 백본에 쓸 수 있다.
 - L-BFGS는 head를 학습하는 optimizer일 뿐이다(전체 데이터를 한 번에 놓고 푸는 볼록 문제라 lr·epoch 선택이 필요 없음). 정렬의 근거가 아니다.
 - 1단계는 상수로 하는 선형 변환이라 학습 뒤 W′ = W / σ_src, b′ = b − (μ_src / σ_src)W로 Linear에 합칠 수 있다.

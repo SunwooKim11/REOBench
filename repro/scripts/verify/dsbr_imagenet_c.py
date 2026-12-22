@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from reobench_tta import paths  # noqa: E402
 
 OUT = paths.EXP / "2026-11-19_dsbr" / "imagenet_c"
-INC = "/data/tta/ImageNet_Family/ImageNet_C"
+INC = "/data2/TTA_dataset/imagenet-c"
 CORR = ["gaussian_noise", "shot_noise", "impulse_noise", "defocus_blur", "glass_blur", "motion_blur", "zoom_blur", "snow", "frost",
         "fog", "brightness", "contrast", "elastic_transform", "pixelate", "jpeg_compression"]
 CKPT = {"augreg": "vit_base_patch16_224.augreg_in21k_ft_in1k", "augreg2": "vit_base_patch16_224.augreg2_in21k_ft_in1k"}

@@ -19,7 +19,7 @@ shuffle; mIoU over the 5 classes, pixel accuracy, confidence, entropy filter, fl
   ~/REOBench/.venv/bin/python -u scripts/seg/seg_probe.py [--models ...] [--reverse]   # from repro/, GPU, resumes per stream;
       a second process with --reverse shares the list (lock file per model; remove stale signals/*.lock after a crash)
   ~/REOBench/.venv/bin/python scripts/seg/seg_probe.py --summary
-Output: /data/rs/feats/<model>/seg_probe_head.pt, experiments/2026-11-25_seg_probe/signals/<model>.json, RESULTS.md
+Output: /data2/ksw/REOBench/feats/<model>/seg_probe_head.pt, experiments/2026-11-25_seg_probe/signals/<model>.json, RESULTS.md
 """
 import argparse
 import json
@@ -38,9 +38,9 @@ from torch.utils.data import DataLoader, Dataset
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))  # repro/src
 from reobench_tta import backbones, dense, paths  # noqa: E402
 
-P = "/data/rs/reobench/Potsdam_extracted"
+P = "/data2/TTA_dataset/REOBench/Potsdam_extracted"
 T = f"{P}/test"
-FEATS = "/data/rs/feats"
+FEATS = "/data2/ksw/REOBench/feats"
 OUT = paths.EXP / "2026-11-25_seg_probe"
 MODELS = ["satmae", "scalemae", "mae_in", "moco_in", "moco_fmow", "gassl_fmow", "dino_in_s16", "satdino_s16",
           "dino_in_s8", "satdino_s8", "dino_in_b16", "satdino_b16", "dinov3_web_l16", "dinov3_sat_l16",

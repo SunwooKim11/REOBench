@@ -282,7 +282,7 @@ class scale_SatMAEVisionTransformer(timm.models.vision_transformer.VisionTransfo
         print("*"*100)
         # [REOBench repro] was a hard-coded /opt/data/... path; default = the checkpoint the released code names
         import os
-        pretrained = self.ckpt_cfg or os.environ.get('SCALEMAE_CKPT', '/data/rs/pretrained_weights/scalemae-vitlarge-800.pth')
+        pretrained = self.ckpt_cfg or os.environ.get('SCALEMAE_CKPT', '/data2/ksw/REOBench/pretrained_weights/scalemae-vitlarge-800.pth')
         # pretrained=pretrained
         checkpoint = torch.load(pretrained, map_location='cpu')
         checkpoint_model = checkpoint['model']

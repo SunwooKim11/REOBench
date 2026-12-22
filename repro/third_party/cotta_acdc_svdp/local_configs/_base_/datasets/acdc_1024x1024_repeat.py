@@ -1,6 +1,6 @@
 # dataset settings
 dataset_type = 'ACDCDataset'
-data_root = '/data/tta/cityscape-ACDC'  # [REOBench]
+data_root = '/data2/TTA_dataset/cityscape-ACDC'  # [REOBench]
 img_norm_cfg = dict(
     mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
 crop_size = (1024, 1024)

@@ -1,6 +1,6 @@
 """Real vs synthetic haze: RRSHID (real clear/hazy pairs of the same scene) through every backbone.
 
-RRSHID (/data/rs/RRSHID/extracted): thin / moderate / thick fog, train / val / test, paired clear (folder gt | GT | clear)
+RRSHID (/data2/Aerial/Dehazing/RRSHID/extracted): thin / moderate / thick fog, train / val / test, paired clear (folder gt | GT | clear)
 and hazy images, 256 px. No class labels, so the questions are about the shift itself, not accuracy:
   pixel   : PSNR(hazy, clear), per-channel affine R^2 (best a*hazy + b for clear, = what ISA can undo), mean / std ratio
   feature : on all pairs of a level, standardized with that level's clear-image statistics:
@@ -31,7 +31,7 @@ from reobench_tta import backbones, paths  # noqa: E402
 from extract_feats import MODELS  # noqa: E402
 from feat_metrics import cka  # noqa: E402
 
-R = "/data/rs/RRSHID/extracted"
+R = "/data2/Aerial/Dehazing/RRSHID/extracted"
 LEVELS = ["thin_fog", "moderate_fog", "thick_fog"]
 SYN = {"syn_i0.2": 0.2, "syn_i0.4": 0.4, "syn_i0.6": 0.6}
 OUT = paths.EXP / "2026-11-16_backbone_feats" / "rrshid"
@@ -128,7 +128,7 @@ if __name__ == "__main__":
         f = OUT / f"{name}.json"
         if f.exists():
             rows[name] = json.load(open(f)); continue
-        heads = {ds: torch.load(f"/data/rs/feats/{name}/head_{ds}.pt") for ds in ("aid", "r45")}
+        heads = {ds: torch.load(f"/data2/ksw/REOBench/feats/{name}/head_{ds}.pt") for ds in ("aid", "r45")}
         model, norm, _ = backbones.build(name)
         model = model.to(dev)
         hd = {ds: (lambda x, h=h: ((x - h["mu"].to(dev)) / h["sd"].to(dev)) @ h["w"].to(dev) + h["b"].to(dev))

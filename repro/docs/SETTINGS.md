@@ -9,7 +9,7 @@
 ## 1. 백본 17개
 
 모두 frozen, 224 px(전체 이미지를 resize, crop 없음), 각 모델의 정규화 상수, seed 0. feature는 각 방법의 공식
-linear evaluation이 쓰는 것입니다. 정의는 `src/reobench_tta/backbones.py`, 체크포인트는 `/data/rs/pretrained_weights`.
+linear evaluation이 쓰는 것입니다. 정의는 `src/reobench_tta/backbones.py`, 체크포인트는 `/data2/ksw/REOBench/pretrained_weights`.
 
 | model | 구조 | 사전학습 방법 | 사전학습 데이터 | feature (dim) | 역할 |
 |---|---|---|---|---|---|
@@ -268,7 +268,7 @@ UC Merced(0.3 m)는 약 77 m 범위를, RESISC45의 30 m 이미지는 약 7.7 km
 - 2026-11-24에 4종을 직접 생성(`scripts/tools/make_potsdam_c_missing.py`): 각 10,080장(2,016 × 5단계).
   기존 8종 이미지가 공개 생성 코드와 정확히 같음(MAE 0.00)을 확인하고 공개 코드의 severity 표를 그대로 사용(data gaps 줄 2~6개, 폭 3~7).
   라벨은 nearest 보간·reflect 경계로 새로 만듦. translate는 배포 라벨에서 방향을 역추정해 전부 일치. data gaps는 clean 라벨 사용.
-  위치: `/data/rs/reobench/Potsdam_extracted/test/<corr>/severity_<s>/`, 라벨 `<corr>_ann/severity_<s>/`.
+  위치: `/data2/TTA_dataset/REOBench/Potsdam_extracted/test/<corr>/severity_<s>/`, 라벨 `<corr>_ann/severity_<s>/`.
 
 **natural_vs_rs**: ImageNet-C 7종의 함수·파라미터로 AID / RESISC45 test에 생성(§2.2 표).
 
@@ -279,13 +279,13 @@ UC Merced(0.3 m)는 약 77 m 범위를, RESISC45의 30 m 이미지는 약 7.7 km
 
 | 단계 | 데이터 | 용도 | 상태 | 위치 |
 |---|---|---|---|---|
-| 1 | AID-C | 분류 합성 손상 | 있음 (REOBench) | `/data/rs/reobench/AID` |
-| 1 | RESISC45-C | 분류 합성 손상 | **생성** (test 6,300장 × 12종 × 5강도) | `/data/rs/resisc45/RESISC45-C` |
-| 1 | Potsdam-C | 분할 합성 손상 | 8종 있음(REOBench) + 4종 **생성** (2026-11-24, §2.5) | `/data/rs/reobench/Potsdam_extracted` |
-| 2 | RESISC45 ↔ UCM | 분류 scale shift | **split 생성** (EarthShift 19클래스) | `/data/rs/{resisc45,ucmerced}/earthshift19` |
-| 2 | Potsdam → Vaihingen | 분할 센서·도시 shift | 있음 (mmseg 패치) | `/data/rs/seg/isprs/Vaihingen/derived/mmseg` |
-| 3 | LoveDA Urban → Rural | 분할 UDA | 있음 | `/data/rs/loveda_uda`, `/data/rs/seg/loveda` |
-| 3 | DeepGlobe → DFC2022 | 분할 data source shift | DeepGlobe만 (비공식 HF parquet, 803장) | `/data/rs/seg/deepglobe_landcover` |
+| 1 | AID-C | 분류 합성 손상 | 있음 (REOBench) | `/data2/TTA_dataset/REOBench/AID` |
+| 1 | RESISC45-C | 분류 합성 손상 | **생성** (test 6,300장 × 12종 × 5강도) | `/data2/Aerial/Classification/resisc45/RESISC45-C` |
+| 1 | Potsdam-C | 분할 합성 손상 | 8종 있음(REOBench) + 4종 **생성** (2026-11-24, §2.5) | `/data2/TTA_dataset/REOBench/Potsdam_extracted` |
+| 2 | RESISC45 ↔ UCM | 분류 scale shift | **split 생성** (EarthShift 19클래스) | `/data2/Aerial/Classification/{resisc45,ucmerced}/earthshift19` |
+| 2 | Potsdam → Vaihingen | 분할 센서·도시 shift | 있음 (mmseg 패치) | `/data2/Aerial/Segmentation/isprs/Vaihingen/derived/mmseg` |
+| 3 | LoveDA Urban → Rural | 분할 UDA | 있음 | `/data2/Aerial/Segmentation/loveda_uda`, `/data2/Aerial/Segmentation/loveda` |
+| 3 | DeepGlobe → DFC2022 | 분할 data source shift | DeepGlobe만 (비공식 HF parquet, 803장) | `/data2/Aerial/Segmentation/deepglobe_landcover` |
 
 다운로드: `scripts/tools/download_extra_rs.sh` (torchgeo HF 미러).
 

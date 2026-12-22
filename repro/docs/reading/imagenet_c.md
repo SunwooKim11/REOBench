@@ -2,7 +2,7 @@
 
 - Hendrycks & Dietterich, ICLR 2019 (arXiv 1903.12261). PDF: `~/REOBench/papers/[ImageNet-C] ….pdf`.
   Code: github.com/hendrycks/robustness `ImageNet-C/create_c/make_imagenet_c.py` (parameters below are from it).
-  Data here: `/data/tta/ImageNet_Family/ImageNet_C/<corruption>/<1-5>/<wnid>/*.JPEG` (50,000 per severity; 19 types incl. extras).
+  Data here: `/data2/TTA_dataset/imagenet-c/<corruption>/<1-5>/<wnid>/*.JPEG` (50,000 per severity; 19 types incl. extras).
 - 정리: Claude (2026-11-16, 사용자 요청: 방법론이 아니라 데이터셋 기준점이므로 요점만). 우리 연구 관점의 확인 4가지.
 
 ## 1. 구성

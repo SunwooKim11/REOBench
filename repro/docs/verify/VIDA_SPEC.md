@@ -1,6 +1,6 @@
 # ViDA (ICLR 2024) port spec — from the official repo (Yangsenqiao/vida @ c26b0db, `imagenet/`)
 
-Source checkpoint (ViT-B, from the repo README Drive link): `/data/rs/pretrained_weights/vida_imagenet_vitb_source.pt`
+Source checkpoint (ViT-B, from the repo README Drive link): `/data2/ksw/REOBench/pretrained_weights/vida_imagenet_vitb_source.pt`
 - full model, keys prefixed `module.`; backbone bit-identical to timm `vit_base_patch16_224.augreg_in21k_ft_in1k`
   (timm >= 0.9 defaults to `augreg2`, which is different — request the tag explicitly)
 - adapters only were warm-started: `vida_down*` std ~1.0 (not the code's 1/r^2 init), `vida_up*` ~2e-5

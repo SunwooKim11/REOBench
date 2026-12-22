@@ -8,7 +8,7 @@ UC Merced filtered torchgeo splits are 1,142 / 379 / 379 (1,900 images in all); 
 1,260) do not match any filtered split, so the OOD test set is written both as the torchgeo test split and as all images.
 
   python3 scripts/tools/make_rs_splits.py
-Output: /data/rs/resisc45/earthshift19/{train,val,test}.txt and /data/rs/ucmerced/earthshift19/{train,val,test,all}.txt,
+Output: /data2/Aerial/Classification/resisc45/earthshift19/{train,val,test}.txt and /data2/Aerial/Classification/ucmerced/earthshift19/{train,val,test,all}.txt,
 lines "<class folder>/<file> <label>", plus classes.tsv (label, RESISC45 name, UC Merced name).
 """
 import os
@@ -22,8 +22,8 @@ UCM = ["airplane", "baseballdiamond", "beach", "chaparral", "denseresidential", 
        "sparseresidential", "storagetanks", "tenniscourt"]
 assert R45 == sorted(R45) and UCM == sorted(UCM)  # alphabetical label order is the same on both sides
 
-SETS = [("/data/rs/resisc45", "NWPU-RESISC45", "resisc45-{}.txt", R45),
-        ("/data/rs/ucmerced", "UCMerced_LandUse/Images", "uc_merced-{}.txt", UCM)]
+SETS = [("/data2/Aerial/Classification/resisc45", "NWPU-RESISC45", "resisc45-{}.txt", R45),
+        ("/data2/Aerial/Classification/ucmerced", "UCMerced_LandUse/Images", "uc_merced-{}.txt", UCM)]
 for root, img_dir, split_fmt, classes in SETS:
     out = f"{root}/earthshift19"
     os.makedirs(out, exist_ok=True)

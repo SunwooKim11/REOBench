@@ -18,7 +18,7 @@ Per stream (data_gaps severity 1..5) and variant: accuracy, accuracy after head-
 
   ~/REOBench/.venv/bin/python -u scripts/analysis/gaps_repair.py [--models ...]       # from repro/, GPU, resumes
   ~/REOBench/.venv/bin/python scripts/analysis/gaps_repair.py --summary
-Output: /data/rs/feats/gaps_theta_<ds>.pt, /data/rs/feats/<model>/gaps/<ds>.pt = {feats fp16 (N, 3 or 5, D), y, sev, src,
+Output: /data2/ksw/REOBench/feats/gaps_theta_<ds>.pt, /data2/ksw/REOBench/feats/<model>/gaps/<ds>.pt = {feats fp16 (N, 3 or 5, D), y, sev, src,
 dropped}; experiments/2026-11-25_undo_acquisition/gaps/<model>.json, RESULTS_gaps.md
 """
 import argparse

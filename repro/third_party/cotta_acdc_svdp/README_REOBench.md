@@ -9,7 +9,7 @@
 the repo pins torch 1.12 / cu116.
 
 **Data and weights.**
-- ACDC: `/data/tta/cityscape-ACDC`, `rgb_anon/<cond>/train` (400 images per condition) with `gt/<cond>/train`.
+- ACDC: `/data2/TTA_dataset/cityscape-ACDC`, `rgb_anon/<cond>/train` (400 images per condition) with `gt/<cond>/train`.
 - Weights: `segformer.b5.1024x1024.city.160k.pth`, from the SVDP README Drive link.
 
 **Patches (all marked `[REOBench]`).**

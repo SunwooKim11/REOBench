@@ -37,7 +37,7 @@ from scipy.optimize import linear_sum_assignment as lsa
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))  # repro/src
 from reobench_tta import common, paths  # noqa: E402
 
-FEATS = "/data/rs/feats"
+FEATS = "/data2/ksw/REOBench/feats"
 OUT = paths.EXP / "2026-11-24_cluster_cot"
 SIG = paths.EXP / "2026-11-16_backbone_feats" / "signals"
 ORDER = ["mae_in", "satmae", "scalemae", "moco_in", "moco_fmow", "gassl_fmow", "dino_in_s16", "satdino_s16", "dino_in_s8",

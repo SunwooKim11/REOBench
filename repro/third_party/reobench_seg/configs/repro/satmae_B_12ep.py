@@ -7,7 +7,7 @@ _mean = [0.4182007312774658 * 255, 0.4214799106121063 * 255, 0.3991275727748871 
 _std = [0.28774282336235046 * 255, 0.27541765570640564 * 255, 0.2764017581939697 * 255]
 img_norm_cfg = dict(mean=_mean, std=_std, to_rgb=True)
 model = dict(backbone=dict(out_indices=(7, 11, 15, 23),
-                           ckpt='/data/rs/pretrained_weights/satmae_fmow_non_temporal_rgb.pth'))
+                           ckpt='/data2/ksw/REOBench/pretrained_weights/satmae_fmow_non_temporal_rgb.pth'))
 optimizer = dict(paramwise_cfg=dict(num_layers=24, layer_decay_rate=0.9))
 # pipelines must be redefined: the inherited ones already hold the A normalization values
 crop_size = (512, 512)

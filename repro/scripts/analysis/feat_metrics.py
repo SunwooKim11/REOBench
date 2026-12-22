@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reobench_tta import common, paths  # noqa: E402
 from extract_feats import MODELS  # noqa: E402
 
-FEATS = "/data/rs/feats"
+FEATS = "/data2/ksw/REOBench/feats"
 OUT = paths.EXP / "2026-11-16_backbone_feats"
 GROUPS = {"geometry": ["rotate_new", "scale_image", "translate_image_new"], "occlusion": ["clouds", "data_gaps"],
           "radiometric": ["brightness_contrast", "haze_update_new"],

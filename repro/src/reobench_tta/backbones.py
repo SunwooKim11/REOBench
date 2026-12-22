@@ -1,7 +1,7 @@
 """Frozen backbones for the fMoW-vs-ImageNet pretraining comparison (docs/feedback/2026-11-16_direction.md §3).
 
 Each pair shares architecture and pretraining method; only the pretraining data differs. Supervised ImageNet models are
-reference anchors without an fMoW pair. Checkpoints: scripts/tools/download_backbones.sh -> /data/rs/pretrained_weights.
+reference anchors without an fMoW pair. Checkpoints: scripts/tools/download_backbones.sh -> /data2/ksw/REOBench/pretrained_weights.
 
     model, norm, dim = backbones.build("mae_in")      # norm = (mean, std) to put in T.Normalize
     feats = model(x)                                  # (B, dim): the feature each method's own linear evaluation uses
@@ -24,7 +24,7 @@ import torchvision
 
 from .paths import THIRD
 
-W = "/data/rs/pretrained_weights"
+W = "/data2/ksw/REOBench/pretrained_weights"
 IMAGENET = ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
 FMOW_SATMAE = ((0.4182007312774658, 0.4214799106121063, 0.3991275727748871),
                (0.28774282336235046, 0.27541765570640564, 0.2764017581939697))  # = cls_tta.py NORM["satmae"] (PN heads)
@@ -34,8 +34,8 @@ FMOW_SATDINO = ((0.433, 0.436, 0.407), (0.198, 0.193, 0.195))  # SatDINO normali
 SPECS = {
     # REOBench MIM pair members at 224 (pretraining size: the checkpoint pos_embed 14x14 is used as is; at 256 REOBench drops
     # it). ScaleMAE gets input_res = 1 as in its official eval. Model code = REOBench/Classification (common.py).
-    "satmae": ("reobench_mim", "fMoW-RGB", "SatMAE (MAE)", "/data/rs/pretrained_weights/satmae_fmow_non_temporal_rgb.pth", "satmae"),
-    "scalemae": ("reobench_mim", "fMoW-RGB", "Scale-MAE (MAE + GSD PE)", "/data/rs/pretrained_weights/scalemae-vitlarge-800.pth", "scalemae"),
+    "satmae": ("reobench_mim", "fMoW-RGB", "SatMAE (MAE)", "/data2/ksw/REOBench/pretrained_weights/satmae_fmow_non_temporal_rgb.pth", "satmae"),
+    "scalemae": ("reobench_mim", "fMoW-RGB", "Scale-MAE (MAE + GSD PE)", "/data2/ksw/REOBench/pretrained_weights/scalemae-vitlarge-800.pth", "scalemae"),
     "mae_in": ("vit_timm", "ImageNet-1k", "MAE", f"{W}/imagenet/mae_pretrain_vit_large.pth", "vit_large_patch16_224"),
     "moco_in": ("resnet_moco", "ImageNet-1k", "MoCo-v2 200ep", f"{W}/imagenet/moco_v2_200ep_pretrain.pth.tar", None),
     "moco_fmow": ("resnet_moco", "fMoW-RGB", "MoCo-v2 200ep (GASSL baseline)", f"{W}/gassl/moco_fmow_200ep.pth.tar", None),

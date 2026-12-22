@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 export PYTHONPATH=.
 PY=/opt/conda/envs/segtta/bin/python
 CFG=local_configs/segformer/B5/segformer.b5.1024x1024.acdc.160k.py
-CKPT=/data/rs/pretrained_weights/segformer/segformer.b5.1024x1024.city.160k.pth
+CKPT=/data2/ksw/REOBench/pretrained_weights/segformer/segformer.b5.1024x1024.city.160k.pth
 ( while true; do (cd /home/irteam/dit_dummy && ./ditload kill) >/dev/null 2>&1; sleep 60; done ) &
 KEEPER=$!
 for c in ${SOURCE_CONDS:-fog night rain snow}; do

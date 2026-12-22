@@ -8,7 +8,7 @@ Sets (all 224 x 224, values in [0, 1]; LPIPS gets [-1, 1] as its reference code 
   reobench      : AID-C (2,000 test images) and RESISC45-C (6,300) x 12 REOBench corruptions x 5 severities against the
                   clean test image, both resized whole to 224 as in extract_feats.py
 LPIPS: vendored lpips 0.1.4 (third_party/lpips, weights v0.1), spatially averaged; backbone ImageNet weights from
-torchvision, cached under /data/rs/pretrained_weights/torch_hub.
+torchvision, cached under /data2/ksw/REOBench/pretrained_weights/torch_hub.
 
   ~/REOBench/.venv/bin/python scripts/analysis/pixel_metrics.py     # from repro/, GPU
 Output: experiments/2026-11-16_backbone_feats/pixel_metrics/{natural_vs_rs.json, reobench.json}
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))  # repro/src
 sys.path.insert(0, os.path.join(HERE, "..", "..", "third_party", "lpips"))
 sys.path.insert(0, HERE)
-torch.hub.set_dir("/data/rs/pretrained_weights/torch_hub")
+torch.hub.set_dir("/data2/ksw/REOBench/pretrained_weights/torch_hub")
 import lpips  # noqa: E402
 from reobench_tta import common, paths  # noqa: E402
 import natural_vs_rs as nv  # noqa: E402

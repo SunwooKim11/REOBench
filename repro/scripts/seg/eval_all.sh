@@ -8,7 +8,7 @@ cd "$REPO/third_party/reobench_seg"                                 # mmseg conf
 export PYTHONPATH=. TIMM_FUSED_ATTN=0
 m=$1; SET=${2:-A}; CFG=configs/repro/${m}_${SET}_12ep.py; CKPT=$EXP/work_dirs/${m}_${SET}_12ep/latest.pth
 R=$m; [ "$SET" != A ] && R=${m}_$SET   # results/<model> for A (kept), results/<model>_<set> otherwise
-T=/data/rs/reobench/Potsdam_extracted/test
+T=/data2/TTA_dataset/REOBench/Potsdam_extracted/test
 run() {  # name img_dir
   out=$EXP/results/$R/$1
   if ls $out/eval_*.json >/dev/null 2>&1; then echo "skip $1"; return; fi

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Unpack the released REOBench Potsdam zips (zip-of-zips) into plain folders mmseg can read.
-#   /data/rs/reobench/Potsdam_extracted/
+#   /data2/TTA_dataset/REOBench/Potsdam_extracted/
 #     images/train, images/<cond>/...   (cond = clear_test, haze, ...; inner layout kept as released)
 #     anns/train,   anns/<cond>/...     (clear_test, create_data_gaps, rotate, scale_image, translate_image)
 set -e
-SRC=/data/rs/reobench/Potsdam
-DST=/data/rs/reobench/Potsdam_extracted
+SRC=/data2/TTA_dataset/REOBench/Potsdam
+DST=/data2/TTA_dataset/REOBench/Potsdam_extracted
 mkdir -p $DST/images $DST/anns $DST/_stage
 echo "[$(date '+%F %T')] train images/anns"
 unzip -q -o $SRC/Potsdam_Images_train.zip -d $DST/images

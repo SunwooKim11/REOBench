@@ -29,7 +29,7 @@ repro/
 └── review/                  code-review guide, pinned upstream sources, diffs of our changes
 ```
 
-Outside this folder: data under `/data/rs` (saved features `/data/rs/feats/<model>/`), ImageNet-C under `/data/tta/`,
+Outside this folder: datasets under `/data2/TTA_dataset` (REOBench, ImageNet-C, ACDC) and `/data2/Aerial` (other remote-sensing sets), weights and saved features under `/data2/ksw/REOBench` (`feats/<model>/`),
 paper PDFs under `~/REOBench/papers/`.
 
 ## docs/

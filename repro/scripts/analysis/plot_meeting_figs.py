@@ -149,8 +149,8 @@ fig.tight_layout(); fig.savefig(OUT / "fig3_combination.png", dpi=200); plt.clos
 
 
 # ---------------------------------------------------------------- fig 4: corruption examples + affine R2
-TEST = "/data/rs/reobench/AID/AID_clean_renamed/test"
-CORR = "/data/rs/reobench/AID/corrupted_renamed"
+TEST = "/data2/TTA_dataset/REOBench/AID/AID_clean_renamed/test"
+CORR = "/data2/TTA_dataset/REOBench/AID/corrupted_renamed"
 cls_names = sorted(os.listdir(TEST))
 cname, fname = "Farmland", sorted(os.listdir(f"{TEST}/Farmland"))[3]
 ci = cls_names.index(cname)

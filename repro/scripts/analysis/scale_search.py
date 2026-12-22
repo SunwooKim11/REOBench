@@ -18,7 +18,7 @@ alignment). "oracle" = best op by accuracy (labels, upper bound); "ens" = mean o
 
   ~/REOBench/.venv/bin/python -u scripts/analysis/scale_search.py [--models ...]      # from repro/, GPU, resumes
   ~/REOBench/.venv/bin/python scripts/analysis/scale_search.py --summary
-Output: /data/rs/feats/<model>/scale_search/<set>.pt = {feats fp16 (N, 12, D), y, sev}; experiments/2026-11-25_undo_acquisition/
+Output: /data2/ksw/REOBench/feats/<model>/scale_search/<set>.pt = {feats fp16 (N, 12, D), y, sev}; experiments/2026-11-25_undo_acquisition/
 scale/<model>.json, RESULTS_scale.md
 """
 import argparse

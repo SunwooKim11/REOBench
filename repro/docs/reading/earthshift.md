@@ -96,7 +96,7 @@ distributional robustness tells a different story of model applicability in real
 - **TTA 공백을 직접 명시**: "Test-time adaptation offers promise … though its effectiveness for EO distribution shifts remains unexplored." (§2)
 - **fine-tuning으로는 안 고쳐짐** (강건성이 안 오르거나 나빠짐) → 학습 단계가 아니라 배포 단계 적응의 필요성.
 - **scale shift가 RGB 고해상도에서 가장 큰 실제 shift**: 평균적으로 ID 성능의 43%를 잃음 (full FT, 범위 32~63%).
-  RESISC45 ↔ UCM은 이미 준비됨(`/data/rs/{resisc45,ucmerced}/earthshift19`). TTA가 회복할 여지가 큼.
+  RESISC45 ↔ UCM은 이미 준비됨(`/data2/Aerial/Classification/{resisc45,ucmerced}/earthshift19`). TTA가 회복할 여지가 큼.
 - **합성 shift만으로는 부족** ("robustness to synthetic dataset shifts is not representative of robustness to natural distribution
   shifts") → 합성(AID-C, RESISC45-C) + 실제(RESISC45↔UCM, Potsdam→Vaihingen) 둘 다 필요. Beyond Accuracy도 EarthShift를 보완재로 인용.
 - 보고 형식: ID / OOD / Δ를 같이 제시. TTA는 "ID–OOD 격차 중 회복한 비율"로 보고하면 이 논문과 바로 비교됨.

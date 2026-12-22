@@ -1,7 +1,7 @@
 """Test-time adaptation of the 17 stage-1 backbones (images through the backbone, norm layers updated) on AID-C / RESISC45-C.
 
 Source model = frozen backbone (src/reobench_tta/backbones.py, 224 px, its own normalisation) + the stage-1 linear head
-(/data/rs/feats/<model>/head_<ds>.pt: feature standardised with clean-train mean / std, then W, b). Same inputs as
+(/data2/ksw/REOBench/feats/<model>/head_<ds>.pt: feature standardised with clean-train mean / std, then W, b). Same inputs as
 scripts/analysis/extract_feats.py, so `none` reproduces the stage-1 accuracy.
 
 Protocol = scripts/tta/cls_tta.py (mild scenario of TENT / SAR / DeYO):

@@ -4,7 +4,7 @@
 #   - data paths -> released REOBench Potsdam zips, extracted
 #   - evaluation on the clean test split at the end (corrupted splits: tools/test.py with --cfg-options)
 _base_ = ['../vit_base_win/scale_MAE.py']
-ROOT = '/data/rs/reobench/Potsdam_extracted'
+ROOT = '/data2/TTA_dataset/REOBench/Potsdam_extracted'
 data = dict(
     samples_per_gpu=8,
     workers_per_gpu=8,

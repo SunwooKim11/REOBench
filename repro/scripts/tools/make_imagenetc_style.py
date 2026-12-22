@@ -11,10 +11,10 @@ Inputs follow ImageNet-C's geometry where possible:
               (ImageNet-C's save setting); the clean reference is the same 224 image saved the same way
   potsdam   : the 2,016 REOBench test patches at their native 512 x 512 (the segmentation models' input); PNG, labels
               unchanged (all seven corruptions are photometric or blur)
-Seeded per (image, corruption, severity). ImageNet side: the stored ImageNet-C (/data/tta/ImageNet_Family/ImageNet_C).
+Seeded per (image, corruption, severity). ImageNet side: the stored ImageNet-C (/data2/TTA_dataset/imagenet-c).
 
   ~/REOBench/.venv-corrupt/bin/python scripts/tools/make_imagenetc_style.py --sets aid r45 potsdam --workers 64
-Output: /data/rs/imagenetc_style/<set>/{clean,<corruption>/<severity>}/<relative path>
+Output: /data2/TTA_dataset/imagenetc_style/<set>/{clean,<corruption>/<severity>}/<relative path>
 """
 import argparse
 import os
@@ -32,18 +32,18 @@ _gaussian = _ic.gaussian  # skimage >= 0.19 renamed multichannel=True to channel
 _ic.gaussian = lambda *a, multichannel=False, **k: _gaussian(*a, channel_axis=-1 if multichannel else None, **k)
 
 CORRS = ["gaussian_noise", "impulse_noise", "gaussian_blur", "motion_blur", "jpeg_compression", "brightness", "contrast"]
-OUT = "/data/rs/imagenetc_style"
+OUT = "/data2/TTA_dataset/imagenetc_style"
 
 
 def items(name):
     if name == "aid":
-        root = "/data/rs/reobench/AID/AID_clean_renamed/test"
+        root = "/data2/TTA_dataset/REOBench/AID/AID_clean_renamed/test"
         return root, [f"{c}/{f}" for c in sorted(os.listdir(root)) for f in sorted(os.listdir(f"{root}/{c}"))]
     if name == "r45":
-        root = "/data/rs/resisc45/NWPU-RESISC45"
-        names = [l.strip() for l in open("/data/rs/resisc45/resisc45-test.txt") if l.strip()]
+        root = "/data2/Aerial/Classification/resisc45/NWPU-RESISC45"
+        names = [l.strip() for l in open("/data2/Aerial/Classification/resisc45/resisc45-test.txt") if l.strip()]
         return root, [f"{f.rsplit('_', 1)[0]}/{f}" for f in names]
-    root = "/data/rs/reobench/Potsdam_extracted/test/clean"
+    root = "/data2/TTA_dataset/REOBench/Potsdam_extracted/test/clean"
     return root, sorted(os.listdir(root))
 
 

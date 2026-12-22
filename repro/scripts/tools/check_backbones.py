@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from reobench_tta import backbones, common, paths  # noqa: E402
 
 PUBLISHED = {"sup_in_r50": 76.13, "sup_in_vitb16": 81.07, "sup_in_vitl16": 79.66}
-IN_VAL = "/data/tta/ImageNet_Family/ImageNet_v1"
+IN_VAL = "/data2/TTA_dataset/ImageNet_v1"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--n_in", type=int, default=1000, help="ImageNet val images for the supervised top-1 check")

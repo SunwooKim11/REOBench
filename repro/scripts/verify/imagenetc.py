@@ -36,11 +36,11 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))  # repro/src
 from reobench_tta import paths  # noqa: E402
 from reobench_tta.tta import cotta, deyo, eata, sam, sar, tent, vida  # noqa: E402
 
-IMNET_C = "/data/tta/ImageNet_Family/ImageNet_C"
-IMNET_VAL = "/data/tta/ImageNet_Family/ImageNet_v1"  # clean val, class folders (EATA Fisher)
+IMNET_C = "/data2/TTA_dataset/imagenet-c"
+IMNET_VAL = "/data2/TTA_dataset/ImageNet_v1"  # clean val, class folders (EATA Fisher)
 RB_IDS = f"{HERE}/assets/imagenet_test_image_ids.txt"  # copied from robustbench (CoTTA/ViDA repos)
 LS_DIR = f"{HERE}/assets"  # DeYO repo dataset/*.npy label-shift orders
-VIDA_CKPT = "/data/rs/pretrained_weights/vida_imagenet_vitb_source.pt"
+VIDA_CKPT = "/data2/ksw/REOBench/pretrained_weights/vida_imagenet_vitb_source.pt"
 CORRUPTIONS = ['gaussian_noise', 'shot_noise', 'impulse_noise', 'defocus_blur', 'glass_blur', 'motion_blur',
                'zoom_blur', 'snow', 'frost', 'fog', 'brightness', 'contrast', 'elastic_transform', 'pixelate',
                'jpeg_compression']

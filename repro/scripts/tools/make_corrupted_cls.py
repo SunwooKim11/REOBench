@@ -20,8 +20,8 @@ released code, each fitted against AID-C (2026-11-16, 8-10 AID test images per s
 Names follow AID-C: gaussian_noise_new, haze_update_new, rotate_new, translate_image_new, data_gaps, ...
 
   ~/REOBench/.venv-corrupt/bin/python scripts/tools/make_corrupted_cls.py \
-      --root /data/rs/resisc45/NWPU-RESISC45 --list /data/rs/resisc45/resisc45-test.txt \
-      --out /data/rs/resisc45/RESISC45-C --workers 64
+      --root /data2/Aerial/Classification/resisc45/NWPU-RESISC45 --list /data2/Aerial/Classification/resisc45/resisc45-test.txt \
+      --out /data2/Aerial/Classification/resisc45/RESISC45-C --workers 64
 Output: <out>/<Class>/<corruption>/severity_<s>/<class index>/<file stem>.jpg, class index = sorted class folders.
 """
 import argparse

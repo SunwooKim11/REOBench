@@ -22,7 +22,7 @@ from PIL import Image
 p = argparse.ArgumentParser()
 p.add_argument("--config", default="configs/repro/scalemae_A_12ep.py")
 p.add_argument("--ckpt", default=None, help="trained segmentor; default = backbone-only init (random heads)")
-p.add_argument("--image", default="/data/rs/reobench/Potsdam_extracted/test/clean/2_13_0_0_512_512.png")
+p.add_argument("--image", default="/data2/TTA_dataset/REOBench/Potsdam_extracted/test/clean/2_13_0_0_512_512.png")
 p.add_argument("--cuda", action="store_true")
 p.add_argument("--log", default=None, help="also write the printout here (default: docs/seg/trace_<config>.txt)")
 args = p.parse_args()

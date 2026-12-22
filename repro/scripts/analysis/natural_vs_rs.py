@@ -3,14 +3,14 @@
 Corruptions: the 7 ImageNet-C types with a REOBench counterpart (scripts/tools/make_imagenetc_style.py), severities 1-5.
   imagenet : 5 val images per class (5,000; fixed seed), clean = Resize 256 + CenterCrop 224 (ImageNet-C geometry),
              corrupted = the stored ImageNet-C files of the same images
-  aid      : all 2,000 test images, 224 px, ImageNet-C parameters (/data/rs/imagenetc_style/aid)
-  r45      : 2,000 test images (stratified, fixed seed) of /data/rs/imagenetc_style/r45
+  aid      : all 2,000 test images, 224 px, ImageNet-C parameters (/data2/TTA_dataset/imagenetc_style/aid)
+  r45      : 2,000 test images (stratified, fixed seed) of /data2/TTA_dataset/imagenetc_style/r45
 Per (dataset, corruption, severity):
   pixel   : PSNR and MS-SSIM (5 scales, Gaussian window 11 / sigma 1.5, per channel; ImageNet-C's design target was
             MS-SSIM = 1 - s/10, github.com/hendrycks/robustness/issues/12) between clean and corrupted, 0-1 range
   feature : per backbone, rel_drift, frac_common, cka, cos (feat_metrics.py definitions; standardized with the clean
             features of that dataset)
-  accuracy: AID / RESISC45 with the stage-1 linear heads (/data/rs/feats/<model>/head_*.pt); ImageNet only for the
+  accuracy: AID / RESISC45 with the stage-1 linear heads (/data2/ksw/REOBench/feats/<model>/head_*.pt); ImageNet only for the
             supervised anchors (their own ImageNet head)
 
   ~/REOBench/.venv/bin/python scripts/analysis/natural_vs_rs.py [--models ...]   # from repro/, GPU
@@ -34,7 +34,7 @@ from extract_feats import MODELS  # noqa: E402
 from feat_metrics import cka  # noqa: E402
 
 CORRS = ["gaussian_noise", "impulse_noise", "gaussian_blur", "motion_blur", "jpeg_compression", "brightness", "contrast"]
-IN_VAL, IN_C, ST = "/data/tta/ImageNet_Family/ImageNet_v1", "/data/tta/ImageNet_Family/ImageNet_C", "/data/rs/imagenetc_style"
+IN_VAL, IN_C, ST = "/data2/TTA_dataset/ImageNet_v1", "/data2/TTA_dataset/imagenet-c", "/data2/TTA_dataset/imagenetc_style"
 OUT = paths.EXP / "2026-11-16_backbone_feats" / "natural_vs_rs"
 dev = torch.device("cuda")
 
@@ -48,7 +48,7 @@ def sets():
         inet += [(f"{w}/{fs[i]}", y) for i in torch.randperm(len(fs), generator=g)[:5].tolist()]
     aid_cls = sorted(os.listdir(f"{ST}/aid/clean"))
     aid = [(f"{c}/{f}", y) for y, c in enumerate(aid_cls) for f in sorted(os.listdir(f"{ST}/aid/clean/{c}"))]
-    r45_cls = sorted(os.listdir("/data/rs/resisc45/NWPU-RESISC45"))
+    r45_cls = sorted(os.listdir("/data2/Aerial/Classification/resisc45/NWPU-RESISC45"))
     r45_all = [(f"{c}/{f}", r45_cls.index(c)) for c in sorted(os.listdir(f"{ST}/r45/clean")) for f in sorted(os.listdir(f"{ST}/r45/clean/{c}"))]
     r45 = []
     for y in range(45):
@@ -154,7 +154,7 @@ if __name__ == "__main__":
         @torch.no_grad()
         def fe(x):
             return torch.cat([model((x[i:i + 256].to(dev).float() / 255 - mu) / sd).float() for i in range(0, len(x), 256)])
-        heads = {ds: torch.load(f"/data/rs/feats/{name}/head_{ds}.pt") for ds in ("aid", "r45")}
+        heads = {ds: torch.load(f"/data2/ksw/REOBench/feats/{name}/head_{ds}.pt") for ds in ("aid", "r45")}
         res = {"model": name}
         for ds, it in S.items():
             y = torch.tensor([t[1] for t in it], device=dev)

@@ -78,7 +78,7 @@ Chrome에서 포럼을 열고 리뷰, rebuttal, 후속 코멘트, decision까지
   SETTINGS.md §2.5), Potsdam 기하 손상 4종은 이미지가 빠지고 라벨은 선형 보간됨(§4), issue #4 data.pth 누락. 재현 어려움의 직접 원인.
 - 6번 "MIM 열세 = 사전학습 규모": 우리 백본 짝(MAE vs SatMAE, 둘 다 ViT-L, 데이터 규모 ImageNet 1.28M vs fMoW 0.36M; DINOv3 web vs sat는
   둘 다 수억 장)으로 규모·도메인·목적함수를 나눠 볼 수 있음.
-- 1번 실제 haze: 리뷰 답변에 쓰인 **RRSHID(실제 haze/clear 짝 영상)가 서버에 있음** (`/data/rs/RRSHID`, thin/moderate/thick fog, train/val/test,
+- 1번 실제 haze: 리뷰 답변에 쓰인 **RRSHID(실제 haze/clear 짝 영상)가 서버에 있음** (`/data2/Aerial/Dehazing/RRSHID`, thin/moderate/thick fog, train/val/test,
   hazy/gt, 256px, 총 6,108장). 클래스 라벨은 없지만 같은 장면의 clear/hazy 짝이라 **합성 haze와 실제 haze의 feature drift를 직접 비교** 가능
   (공통 이동 비율, CKA, 예측 일관성). "합성 손상이 현실적인가"에 FID보다 직접적인 답.
 - 다중분광(4번): 우리 백본이 RGB라 범위 밖. 한계로 명시하거나, SatMAE fMoW-Sentinel 체크포인트(보유)로 소규모 확인 가능.

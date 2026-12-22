@@ -15,8 +15,8 @@ Labels (rotate, scale_image, translate_image): the same geometry on the clean la
 Seeded per (image, corruption, severity) with crc32, as make_corrupted_cls.py.
 
   ~/REOBench/.venv-corrupt/bin/python scripts/tools/make_potsdam_c_missing.py --workers 3      # from repro/, CPU
-Output: /data/rs/reobench/Potsdam_extracted/test/<corruption>/severity_<s>/<name>.png  (images)
-        /data/rs/reobench/Potsdam_extracted/test/<corruption>_ann/severity_<s>/<name>.png  (labels, geometric ones only)
+Output: /data2/TTA_dataset/REOBench/Potsdam_extracted/test/<corruption>/severity_<s>/<name>.png  (images)
+        /data2/TTA_dataset/REOBench/Potsdam_extracted/test/<corruption>_ann/severity_<s>/<name>.png  (labels, geometric ones only)
 """
 import argparse
 import os
@@ -32,8 +32,8 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 
-T = "/data/rs/reobench/Potsdam_extracted/test"
-A = "/data/rs/reobench/Potsdam_extracted/anns"
+T = "/data2/TTA_dataset/REOBench/Potsdam_extracted/test"
+A = "/data2/TTA_dataset/REOBench/Potsdam_extracted/anns"
 ANGLE, SCALE, SHIFT = [30, 45, 60, 75, 90], [0.9, 0.8, 0.7, 0.6, 0.5], [15, 20, 25, 30, 35]
 
 

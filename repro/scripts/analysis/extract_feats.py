@@ -12,7 +12,7 @@ Sets (corrupted sets keep "src" = row of the clean test image they were made fro
   not in the default --sets, pass them explicitly)
 
   ~/REOBench/.venv/bin/python -u scripts/analysis/extract_feats.py [--models ...] [--sets ...]   # from repro/
-Output: /data/rs/feats/<model>/<set>.pt = {feats fp16 (N, D), y, corr, sev, src}; existing files are skipped.
+Output: /data2/ksw/REOBench/feats/<model>/<set>.pt = {feats fp16 (N, D), y, corr, sev, src}; existing files are skipped.
 """
 import argparse
 import os
@@ -27,8 +27,8 @@ from torch.utils.data import DataLoader, Dataset
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))  # repro/src
 from reobench_tta import backbones, common  # noqa: E402
 
-OUT = "/data/rs/feats"
-R45 = "/data/rs/resisc45"
+OUT = "/data2/ksw/REOBench/feats"
+R45 = "/data2/Aerial/Classification/resisc45"
 MODELS = ["satmae", "scalemae", "mae_in", "moco_in", "moco_fmow", "gassl_fmow", "dino_in_s16", "satdino_s16",
           "dino_in_s8", "satdino_s8", "dino_in_b16", "satdino_b16", "dinov3_web_l16", "dinov3_sat_l16",
           "sup_in_r50", "sup_in_vitb16", "sup_in_vitl16"]
@@ -66,7 +66,7 @@ def r45_c_items():
     return out
 
 
-UCM = "/data/rs/ucmerced"
+UCM = "/data2/Aerial/Classification/ucmerced"
 
 
 def es_items(ds, split):  # EarthShift 19-class RESISC45 <-> UC Merced splits (scripts/tools/make_rs_splits.py)
